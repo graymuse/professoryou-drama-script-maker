@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>연재 숏드라마 대본 메이커</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --bg:#121212; --panel:#1c1c1c; --panel2:#242424; --line:#333;
+  --fg:#f4f1ea; --dim:#a9a49a; --orange:#ff6a2b; --orange-d:#e5561a;
+  --lime:#d6ff3d; --cream:#f6f1e6; --ink:#141414;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans KR",system-ui,sans-serif;font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 60px}
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:420px 1fr;gap:24px;align-items:start}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}}
+header{max-width:1180px;margin:0 auto 22px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+h1{font-size:clamp(28px,4.5vw,44px);font-weight:900;letter-spacing:-.02em;margin:0;line-height:1.15;text-wrap:balance}
+h1 em{font-style:normal;color:var(--lime)}
+.steps{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--dim)}
+.chip b{color:var(--lime);margin-right:6px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;min-width:0}
+.sec{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;background:var(--panel2)}
+.sec h2{margin:0 0 10px;font-size:15px;font-weight:900;color:var(--lime);letter-spacing:.04em}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{appearance:none;border:1.5px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;padding:9px 16px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.opt[aria-pressed="true"]{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+label.f{display:block;font-size:14px;color:var(--dim);margin:10px 0 4px}
+input[type=text]{width:100%;background:#0f0f0f;border:1.5px solid var(--line);color:var(--fg);border-radius:12px;padding:11px 14px;font:inherit;font-size:17px}
+input[type=text]:focus{outline:none;border-color:var(--lime)}
+.go{width:100%;appearance:none;border:0;border-radius:999px;background:var(--orange);color:#fff;font:inherit;font-size:20px;font-weight:900;padding:16px;cursor:pointer;margin-top:6px}
+.go:hover{background:var(--orange-d)}
+.out{background:var(--cream);color:var(--ink);border-radius:22px;padding:24px;min-width:0}
+.out-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.out-top h2{margin:0;font-size:22px;font-weight:900}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.pill{appearance:none;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-size:16px;font-weight:900;cursor:pointer}
+.pill.o{background:var(--orange);color:#fff}
+.pill.k{background:var(--ink);color:var(--cream)}
+.ticket{display:flex;align-items:center;gap:12px;background:var(--lime);color:var(--ink);border-radius:14px;padding:10px 14px;margin-bottom:16px;font-weight:700;font-size:15px;flex-wrap:wrap}
+.ticket .n{background:var(--ink);color:var(--lime);border-radius:999px;padding:4px 14px;font-weight:900;font-size:18px}
+.ticket .cut{flex:1;border-top:2px dashed rgba(0,0,0,.35);min-width:30px}
+pre{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font-family:inherit;font-size:16.5px;line-height:1.75;margin:0;max-height:70vh;overflow:auto;background:#fff;border-radius:14px;padding:18px;border:1px solid #e2dccd}
+.empty{color:#6b665c;font-size:17px;padding:40px 10px;text-align:center}
+.tips{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.tip{background:#fff;border:1px solid #e2dccd;border-radius:14px;padding:12px 14px;font-size:15px}
+.tip b{display:block;font-size:16px;margin-bottom:2px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--lime);color:var(--ink);font-weight:900;padding:12px 22px;border-radius:999px;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>연재 숏드라마 <em>대본 메이커</em></h1>
+  <div class="steps">
+    <span class="chip"><b>1</b>고르고 적기</span>
+    <span class="chip"><b>2</b>대본 만들기</span>
+    <span class="chip"><b>3</b>복사해서 붙여 넣기</span>
+  </div>
+</header>
+<div class="wrap">
+  <section class="panel" aria-label="설정">
+    <div class="sec"><h2>장르</h2><div class="opts" data-k="genre"></div></div>
+    <div class="sec">
+      <h2>가게와 상품</h2>
+      <label class="f" for="shopType">가게 종류</label>
+      <input type="text" id="shopType" value="분식집">
+      <label class="f" for="shopName">가게 이름</label>
+      <input type="text" id="shopName" value="행복">
+      <label class="f" for="product">주인공 상품</label>
+      <input type="text" id="product" value="치즈 떡볶이">
+      <label class="f" for="boast">상품 자랑 한마디 (짧게)</label>
+      <input type="text" id="boast" value="치즈가 한 뼘씩 쭉 늘어남">
+    </div>
+    <div class="sec"><h2>사장님 성격</h2><div class="opts" data-k="owner"></div></div>
+    <div class="sec"><h2>나쁜 사람</h2><div class="opts" data-k="villain"></div></div>
+    <div class="sec"><h2>도와주는 단골 세 명</h2><div class="opts" data-k="team"></div></div>
+    <div class="sec"><h2>알고 보니 반전 정체</h2><div class="opts" data-k="twist"></div></div>
+    <button class="go" id="go">대본 만들기</button>
+  </section>
+  <section class="out" aria-live="polite">
+    <div class="out-top">
+      <h2>1화·2화 대본</h2>
+      <div class="btns">
+        <button class="pill k" id="again">다른 버전</button>
+        <button class="pill o" id="copy">대본 복사</button>
+      </div>
+    </div>
+    <div class="ticket" id="ticket" hidden><span>장면</span><span class="n" id="nScenes">0</span><span class="cut"></span><span>글자</span><span class="n" id="nChars">0</span></div>
+    <pre id="script"><span class="empty">왼쪽에서 고르고 「대본 만들기」를 누르세요.</span></pre>
+    <div class="tips">
+      <div class="tip"><b>말하는 사람은 한 명</b>한 장면에 대사는 한 사람, 한 번. 입모양이 잘 맞아요.</div>
+      <div class="tip"><b>대사는 짧게</b>한 줄이 3~4초를 넘지 않게. 길면 발음이 엉켜요.</div>
+      <div class="tip"><b>붙여 넣는 곳</b>드라마 스튜디오 → 스크립트 업로드 → 스크립트 붙여넣기</div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast">복사했어요</div>
+<script src="app.js"></script>
+</body>
+</html>
