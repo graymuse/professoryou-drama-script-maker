@@ -53,9 +53,14 @@ pre{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font-family:
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--lime);color:var(--ink);font-weight:900;padding:12px 22px;border-radius:999px;opacity:0;transition:.2s;pointer-events:none}
 .toast.on{opacity:1}
 [hidden]{display:none!important}
+.opt.mine{border-style:dashed}
+.custom{margin-top:10px;border-top:1px dashed var(--line);padding-top:4px}
+.custom .hint{font-size:13px;color:var(--dim);margin:6px 0 0}
 </style>
 </head>
 <body>
+
+
 <header>
   <h1>연재 숏드라마 <em>대본 메이커</em></h1>
   <div class="steps">
@@ -64,26 +69,47 @@ pre{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font-family:
     <span class="chip"><b>3</b>복사해서 붙여 넣기</span>
   </div>
 </header>
+
 <div class="wrap">
   <section class="panel" aria-label="설정">
-    <div class="sec"><h2>장르</h2><div class="opts" data-k="genre"></div></div>
+    <div class="sec"><h2>장르</h2><div class="opts" data-k="genre"></div>
+      <div class="custom" data-c="genre" hidden><label class="f" for="cGenre">드라마 제목</label><input type="text" id="cGenre" placeholder="예: 우리 동네 수호천사"></div></div>
     <div class="sec">
       <h2>가게와 상품</h2>
-      <label class="f" for="shopType">가게 종류</label>
+      <label class="f" for="shopType">가게 종류 (무엇이든 적어도 돼요)</label>
       <input type="text" id="shopType" value="분식집">
       <label class="f" for="shopName">가게 이름</label>
       <input type="text" id="shopName" value="행복">
+      <label class="f">상품 종류</label>
+      <div class="opts" data-k="kind"></div>
       <label class="f" for="product">주인공 상품</label>
       <input type="text" id="product" value="치즈 떡볶이">
       <label class="f" for="boast">상품 자랑 한마디 (짧게)</label>
       <input type="text" id="boast" value="치즈가 한 뼘씩 쭉 늘어남">
     </div>
-    <div class="sec"><h2>사장님 성격</h2><div class="opts" data-k="owner"></div></div>
-    <div class="sec"><h2>나쁜 사람</h2><div class="opts" data-k="villain"></div></div>
-    <div class="sec"><h2>도와주는 단골 세 명</h2><div class="opts" data-k="team"></div></div>
-    <div class="sec"><h2>알고 보니 반전 정체</h2><div class="opts" data-k="twist"></div></div>
+    <div class="sec"><h2>사장님 성격</h2><div class="opts" data-k="owner"></div>
+      <div class="custom" data-c="owner" hidden><label class="f" for="cOwner">사장님 성격</label><input type="text" id="cOwner" placeholder="예: 눈물이 많은"></div></div>
+    <div class="sec"><h2>나쁜 사람</h2><div class="opts" data-k="villain"></div>
+      <div class="custom" data-c="villain" hidden>
+        <label class="f" for="cVName">나쁜 사람을 뭐라고 부를까요</label><input type="text" id="cVName" placeholder="예: 사재기꾼">
+        <label class="f" for="cVWhy">무엇을 하려고 왔나요</label><input type="text" id="cVWhy" placeholder="예: 상품을 몽땅 사서 비싸게 되팔려고">
+        <label class="f" for="cVDeed">어떤 나쁜 짓을 하나요</label><input type="text" id="cVDeed" placeholder="예: 줄 선 손님들을 밀치고 새치기한다">
+      </div></div>
+    <div class="sec"><h2>도와주는 단골 세 명</h2><div class="opts" data-k="team"></div>
+      <div class="custom" data-c="team" hidden>
+        <label class="f" for="cTWho">어떤 사람들인가요</label><input type="text" id="cTWho" placeholder="예: 동네 미용실 원장님들">
+        <label class="f" for="cTNames">세 사람 이름 (쉼표로 나눠서)</label><input type="text" id="cTNames" placeholder="예: 미숙, 정희, 영자">
+        <label class="f" for="cTLook">평소 차림</label><input type="text" id="cTLook" placeholder="예: 앞치마에 파마 롤">
+      </div></div>
+    <div class="sec"><h2>알고 보니 반전 정체</h2><div class="opts" data-k="twist"></div>
+      <div class="custom" data-c="twist" hidden>
+        <label class="f" for="cWLabel">알고 보니 정체</label><input type="text" id="cWLabel" placeholder="예: 전직 국정원 요원">
+        <label class="f" for="cWHint">정체가 살짝 드러나는 행동</label><input type="text" id="cWHint" placeholder="예: 한 번 본 얼굴을 순식간에 다 기억해 낸다">
+        <label class="f" for="cWOutfit">2화에 입고 나올 옷</label><input type="text" id="cWOutfit" placeholder="예: 검은 정장과 선글라스">
+      </div></div>
     <button class="go" id="go">대본 만들기</button>
   </section>
+
   <section class="out" aria-live="polite">
     <div class="out-top">
       <h2>1화·2화 대본</h2>
@@ -102,6 +128,8 @@ pre{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font-family:
   </section>
 </div>
 <div class="toast" id="toast">복사했어요</div>
+
 <script src="app.js"></script>
+
 </body>
 </html>
