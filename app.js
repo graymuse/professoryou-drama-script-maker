@@ -123,7 +123,7 @@ function render(){
 for(const [k,list] of Object.entries(OPTIONS)){
   const box=document.querySelector(`[data-k="${k}"]`);
   const cbox=document.querySelector(`[data-c="${k}"]`);
-  [...list,["custom","✏️ 직접 쓰기"]].forEach(([v,lab])=>{
+  (k==="kind"?list:[...list,["custom","✏️ 직접 쓰기"]]).forEach(([v,lab])=>{
     const bt=document.createElement("button");bt.className="opt"+(v==="custom"?" mine":"");bt.textContent=lab;bt.type="button";
     bt.setAttribute("aria-pressed",state[k]===v);
     bt.onclick=()=>{state[k]=v;box.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",x===bt));if(cbox)cbox.hidden=v!=="custom";if(v==="custom"&&cbox)cbox.querySelector("input").focus();};
