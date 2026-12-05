@@ -52,6 +52,10 @@ td.line{font-weight:800}
 [hidden]{display:none!important}
 .hint{font-size:15px;color:var(--dim);margin:6px 0 0}
 .custom{margin-top:8px}
+.toggle{display:flex;gap:10px;align-items:flex-start;margin:16px 0 4px;font-weight:400;font-size:16px;color:var(--fg);cursor:pointer}
+.toggle input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--violet)}
+.refs{font-size:15px;font-weight:800;color:#141218;background:#F2EFF9;border-radius:10px;padding:8px 12px;margin:0 0 8px}
+.refs b{color:#6B2FD6}
 </style>
 
 </head>
@@ -88,6 +92,7 @@ td.line{font-weight:800}
     </div>
     <div style="margin-top:14px"><label for="versions">버전으로 늘릴 가게 <small>(쉼표로 구분)</small></label>
       <input id="versions" value="붕어빵 노점, 소금빵집, 반찬가게"></div>
+    <label class="toggle"><input type="checkbox" id="silent"> <span><b>대사 없는 버전</b> — 소리가 안 나오는 영상 도구용. 대사를 뺀 프롬프트와 따로 녹음할 대사표가 함께 나와요.</span></label>
     <button class="btn" id="go">드라마 만들기</button>
   </section>
 
@@ -186,30 +191,34 @@ function build(){
   const place=`${placeBase} with ${sign}, and ${P.crowd}`;
   const k=Math.floor(Math.random()*200)+180;
   const cuts=[
-    {s:6,who:"사장",line:P.open(qty),ko:`「${name}」 간판이 걸린 ${shopKo}. ${P.openKo}`,
+    {s:6,r:[1, 3],who:"사장",line:P.open(qty),ko:`「${name}」 간판이 걸린 ${shopKo}. ${P.openKo}`,
      en:`Wide shot slowly pushing in. ${cap(place)}. The shop owner in a clean apron smiles and says proudly in Korean: "${P.open(qty)}" Only the owner speaks, clear lip sync.`},
-    {s:5,who:"무례한 손님",line:P.entry(name),ko:"무례한 손님이 간판을 올려다보며 들어옴",
+    {s:5,r:[4, 1],who:"무례한 손님",line:P.entry(name),ko:"무례한 손님이 간판을 올려다보며 들어옴",
      en:`Tracking shot. ${cap(V.who)} walks toward the shop, looks up at the "${name}" signboard and says in Korean: "${P.entry(name)}" Only this person speaks, face clearly visible.`},
-    {s:5,who:"무례한 손님",line:P.act,ko:`손님이 ${V.side}와 함께 ${P.actKo}`,
+    {s:5,r:[4, 5, 1],who:"무례한 손님",line:P.act,ko:`손님이 ${V.side}와 함께 ${P.actKo}`,
      en:`Medium shot at the shop. ${cap(V.who)}, followed by ${V.sideWho}, ${P.actEn} and says loudly in Korean: "${P.act}" Other customers look shocked. Only the rude customer speaks.`},
-    {s:5,who:"주인공 대장",line:G.call,ko:"손님들이 어이없어하는 사이, 주인공 대장이 휴대폰을 듦",
+    {s:5,r:[7],who:"주인공 대장",line:G.call,ko:"손님들이 어이없어하는 사이, 주인공 대장이 휴대폰을 듦",
      en:`Close-up. One of ${G.who}, standing nearby, calmly lifts a phone to the ear and says flatly in Korean: "${G.call}" Only this person speaks.`},
-    {s:7,who:"(대사 없음)",line:"—",ko:`주인공들이 걸어와 ${P.fixKo}`,
+    {s:7,r:[7, 1],who:"(대사 없음)",line:"—",ko:`주인공들이 걸어와 ${P.fixKo}`,
      en:`Wide shot. ${cap(G.who)} walk in slow motion toward the camera in front of the "${name}" signboard; ${P.fix}. No dialogue, upbeat comedic tension.`},
-    {s:5,who:"무례한 손님",line:V.who2,ko:"주인공이 손님 앞을 막아섬",
+    {s:5,r:[7, 4],who:"무례한 손님",line:V.who2,ko:"주인공이 손님 앞을 막아섬",
      en:`Two-shot. One of ${G.who} blocks ${V.who}. The rude customer leans in and says in Korean: "${V.who2}" Only the rude customer speaks.`},
-    {s:5,who:"주인공",line:P.answer(k),ko:`주인공이 ${P.answerKo}. ${V.side}는 한 손에 막혀 멈춤`,
+    {s:5,r:[7, 5, 1],who:"주인공",line:P.answer(k),ko:`주인공이 ${P.answerKo}. ${V.side}는 한 손에 막혀 멈춤`,
      en:`Medium shot with the "${name}" signboard behind. One of ${G.who} calmly ${P.answerEn(k)} to the rude customer and says flatly in Korean: "${P.answer(k)}" Behind them ${V.sideWho} tries to step forward but is stopped by one hand and freezes. Only the protector speaks.`},
-    {s:6,who:"반전 인물",line:T.line,ko:"근처에 있던 사람이 천천히 돌아봄",
+    {s:6,r:[6, 1],who:"반전 인물",line:T.line,ko:"근처에 있던 사람이 천천히 돌아봄",
      en:`Slow push-in. ${cap(T.who)}, standing nearby in front of the "${name}" signboard, slowly turns around and looks straight at the rude customer, saying in Korean: "${T.line}" Only this person speaks, calm but terrifying.`},
-    {s:4,who:"무례한 손님",line:react,ko:"손님 얼굴이 하얗게 굳음",
+    {s:4,r:[4],who:"무례한 손님",line:react,ko:"손님 얼굴이 하얗게 굳음",
      en:`Extreme close-up. ${cap(V.who)} freezes, drops the smile, eyes wide in shock, and whispers in Korean: "${react}" Only the rude customer speaks.`},
-    {s:6,who:"(대사 없음)",line:"—",ko:`손님이 ${P.end(k)}`,
+    {s:6,r:[4, 1],who:"(대사 없음)",line:"—",ko:`손님이 ${P.end(k)}`,
      en:`Wide shot in front of the "${name}" signboard. The rude customer ${P.endEn(k)}. No dialogue, comedic ending.`},
-    {s:7,who:"반전 인물",line:"이건 기다릴 만하지.",ko:`${prod}을(를) 크게 보여 주며 마무리`,
+    {s:7,r:[6, 2],who:"반전 인물",line:"이건 기다릴 만하지.",ko:`${prod}을(를) 크게 보여 주며 마무리`,
      en:`Product hero shot at the shop. ${cap(T.who)} holds ${prodEn} up close to the camera, shows it beautifully, smiles and says in Korean: "이건 기다릴 만하지." Only this person speaks. The product fills most of the frame, sharp, appetizing, premium.`}
   ];
-  cuts.forEach(c=>c.en+=TAIL);
+  const silent=$("silent").checked;
+  cuts.forEach(c=>{
+    if(silent){const V2={says:"talks",saying:"talking",whispers:"mouths words"};c.en=c.en.replace(/(says|saying|whispers)((?: [a-z]+)*?) in Korean: "([^"]*)"/g,(m,v,adv,l)=>`${V2[v]}${adv} with natural lip movement (silent take, no audible voice; the Korean line "${l}" will be dubbed later).`).replace(/\.\./g,".").replace(/Only ([^.,]*?) speaks?[^.]*\./g,"Only $1 moves the lips.");c.en+=TAIL+" No dialogue audio, ambient sound only.";}
+    else c.en+=TAIL;});
+  let t0=0;const rec=cuts.map((c,i)=>{const a=t0;t0+=c.s;return {n:i+1,a,b:t0,who:c.who,line:c.line}}).filter(x=>x.line!=="—");
   const images=[
     ["가게 앞 (간판)",`Photorealistic vertical 9:16 photo. ${cap(place)}. The Korean letters "${name}" on the signboard are large, sharp and correctly spelled. Daytime, natural light, no other text.`],
     ["대표 상품",`Photorealistic vertical 9:16 product photo, close-up. ${prodEn}. Soft natural light, shallow depth of field, premium, best-selling product look. No text, no logo.`],
@@ -226,8 +235,10 @@ function build(){
     ["맥 / 리눅스","curl -fsSL https://dreamina.capcut.com/canvas-cli/install.sh | bash"],
     ["클로드 코드에 붙여 넣을 문장",`드리미나 CLI와 스킬을 이 컴퓨터에 설치해 줘. 윈도우 PowerShell 명령은 irm https://dreamina.capcut.com/canvas-cli/install.ps1 | iex 야. 설치한 다음 스킬을 읽고 확인, 로그인, 권한 부여까지 한 단계씩 한국어로 안내해 줘. 아직 영상이나 이미지는 만들지 마.`]
   ];
-  return {name,prod,shopKo,cuts,images,claude,cli,plot:$("plot").value};
+  return {name,prod,shopKo,cuts,images,claude,cli,plot:$("plot").value,silent,rec};
 }
+const NUM="①②③④⑤⑥⑦⑧⑨";
+const refTxt=c=>c.r.map(n=>`${NUM[n-1]} ${R.images[n-1][0]}`).join(" + ");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function block(title,text,pills=""){return `<div class="block"><div class="meta">${esc(title)}${pills}<button class="copy" data-t="${esc(text)}">복사</button></div><pre>${esc(text)}</pre></div>`}
 let R=null,cur="script";
@@ -245,12 +256,15 @@ function render(){
   }
   if(cur==="images"){
     h+=`<h3>먼저 만들 이미지 ${R.images.length}장</h3><p class="note" style="margin-bottom:10px">이 사진들을 캔버스에 올려 두고 컷마다 참고 사진으로 연결하면, 컷이 바뀌어도 같은 얼굴·같은 옷으로 나옵니다.</p>`;
-    h+=R.images.map(([t,p])=>block(t,p,` <span class="pill">9:16</span>`)).join("");
+    h+=R.images.map(([t,p],i)=>block(`${NUM[i]} ${t}`,p,` <span class="pill">9:16</span>`)).join("");
   }
   if(cur==="videos"){
-    const all=R.cuts.map((c,i)=>`[컷 ${i+1} · ${c.s}초]\n${c.en}`).join("\n\n");
+    const all=R.cuts.map((c,i)=>`[컷 ${i+1} · ${c.s}초 · 참고 이미지: ${refTxt(c)}]\n${c.en}`).join("\n\n");
+    h+=`<p class="note" style="margin-bottom:10px">컷마다 적힌 <b>참고 이미지</b>를 ② 탭에서 만든 사진 중에서 골라 함께 넣으세요(도구에 따라 「참고 이미지」, 「레퍼런스」, 「요소」, 「첫 장면」 칸). 같은 얼굴·같은 가게로 이어집니다.${R.silent?" <b>대사 없는 버전</b>이라 영상에는 입 모양만 나오고, 대사는 아래 대사표대로 따로 녹음해 붙입니다.":""}</p>`;
     h+=`<button class="copy copyall" data-t="${esc(all)}">11컷 전체 복사</button>`;
-    h+=R.cuts.map((c,i)=>block(`컷 ${i+1}`,c.en,` <span class="pill">${c.s}초</span> <span class="pill">9:16</span>`)).join("");
+    h+=R.cuts.map((c,i)=>`<div class="block"><div class="meta">컷 ${i+1} <span class="pill">${c.s}초</span> <span class="pill">9:16</span><button class="copy" data-t="${esc(c.en)}">복사</button></div><p class="refs">참고 이미지: <b>${esc(refTxt(c))}</b></p><pre>${esc(c.en)}</pre></div>`).join("");
+    if(R.silent){const tx=R.rec.map(x=>`${x.a}~${x.b}초 · 컷 ${x.n} · ${x.who}: ${x.line}`).join("\n");
+      h+=`<h3 style="margin-top:18px">녹음할 대사표</h3><p class="note" style="margin-bottom:10px">일레븐랩스·타입캐스트 같은 목소리 서비스에서 인물마다 다른 목소리로 녹음한 뒤, 편집 프로그램에서 적힌 시간에 붙이세요.</p><div class="tablewrap"><table><tr><th>시간</th><th>컷</th><th>말하는 사람</th><th>대사</th></tr>`+R.rec.map(x=>`<tr><td>${x.a}~${x.b}초</td><td>${x.n}</td><td>${esc(x.who)}</td><td class="line">${esc(x.line)}</td></tr>`).join("")+`</table></div><div style="margin-top:12px">${block("대사표 전체 복사",tx)}</div>`;}
   }
   if(cur==="claude"){
     h+=`<h3>클로드에게 보낼 문장</h3><p class="note" style="margin-bottom:10px">드라마 한 편을 만든 뒤, 드리미나 MCP·CLI를 연결한 클로드에 붙여 넣으면 가게만 바꾼 버전을 한 번에 만들어 줍니다. 비용을 먼저 보여 주고 승인을 기다리게 써 두었습니다.</p>`+block("버전 늘리기",R.claude);
